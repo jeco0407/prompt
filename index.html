@@ -90,10 +90,41 @@
   .steps b { color: #2C2C2A; }
 
   .footer { text-align: center; font-size: 12px; color: #B4B2A9; margin-top: 26px; letter-spacing: 1px; }
+
+  .notice {
+    margin-bottom: 20px;
+    background: #FAEEDA;
+    border: 1.5px dashed #D85A30;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #2C2C2A;
+    line-height: 1.7;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .countdown {
+    display: inline-flex;
+    gap: 4px;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    font-size: 13px;
+    background: #2C2C2A;
+    color: #FAEEDA;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <p class="notice">⚠️ 本網站將於 7/30 關閉,建議先將提示詞複製並存到手機備忘錄,以免屆時找不到。<span class="countdown" id="countdown">計算中...</span></p>
 
   <div class="browser">
     <div class="bar">
@@ -213,6 +244,30 @@ function fallback(text, ok) {
   try { document.execCommand('copy'); ok(); } catch (e) { alert('請長按文字手動複製'); }
   document.body.removeChild(ta);
 }
+
+function updateCountdown() {
+  var deadline = new Date('2026-07-30T00:00:00+08:00').getTime();
+  var el = document.getElementById('countdown');
+  var diff = deadline - Date.now();
+
+  if (diff <= 0) {
+    el.textContent = '已關閉';
+    return;
+  }
+
+  var d = Math.floor(diff / 86400000);
+  var h = Math.floor((diff % 86400000) / 3600000);
+  var m = Math.floor((diff % 3600000) / 60000);
+  var s = Math.floor((diff % 60000) / 1000);
+
+  el.textContent = '剩 ' + d + ' 天 ' +
+    String(h).padStart(2, '0') + ':' +
+    String(m).padStart(2, '0') + ':' +
+    String(s).padStart(2, '0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>
