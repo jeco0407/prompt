@@ -89,22 +89,6 @@
   .steps { font-size: 13px; color: #888780; margin-top: 14px; line-height: 2; }
   .steps b { color: #2C2C2A; }
 
-  .bonus-toggle {
-    width: 100%;
-    padding: 12px;
-    font-size: 14px;
-    font-family: inherit;
-    background: #fff;
-    color: #2C2C2A;
-    border: 1.5px solid #2C2C2A;
-    border-radius: 8px;
-    cursor: pointer;
-    box-shadow: 3px 3px 0 #2C2C2A;
-  }
-  .bonus-toggle:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #2C2C2A; }
-  .bonus { display: none; margin-top: 20px; }
-  .bonus.show { display: block; }
-
   .footer { text-align: center; font-size: 12px; color: #B4B2A9; margin-top: 26px; letter-spacing: 1px; }
 </style>
 </head>
@@ -142,23 +126,51 @@
     </div>
   </div>
 
-  <button class="bonus-toggle" onclick="document.getElementById('bonus').classList.add('show'); this.style.display='none'">✨ 做完了?點我拿加碼挑戰</button>
-
-  <div class="browser bonus" id="bonus">
+  <div class="browser">
     <div class="bar">
       <div class="dot" style="background:#E24B4A"></div>
       <div class="dot" style="background:#EF9F27"></div>
       <div class="dot" style="background:#639922"></div>
-      <span class="title">bonus-level.exe</span>
+      <span class="title">landing-page.exe</span>
     </div>
     <div class="inner">
-      <span class="label" style="background:#D85A30">加碼挑戰</span>
-      <div class="prompt" id="prompt-bonus">很好,現在請把剛才的輪播:
-1. 換成完全不同的語氣重做一次(例如從專業變幽默)
-2. 或是把配色改成另一種風格(例如從溫暖米色變成深色霓虹)
+      <h1>實作時間:做一個一頁式網站 🛠️</h1>
+      <p class="sub">按下面的橘色按鈕複製提示詞,回到 Claude 貼上,把方括號內的內容改成你自己的需求。</p>
 
-改完之後告訴我,兩個版本各適合什麼樣的受眾?</div>
-      <button class="copy" id="btn-bonus" onclick="copyPrompt('bonus')">📋 複製加碼提示詞</button>
+      <span class="label">主要任務</span>
+      <div class="prompt" id="prompt-site">幫我做一個一頁式網站,是[網站類型,例如:個人形象頁/活動報名頁/產品介紹頁]。
+
+【目的與受眾】
+這個網站是給[誰看,例如:想了解OO的XX族群]看的,
+主要目的是[想達成什麼,例如:讓人加LINE諮詢/填表單報名/了解服務]。
+
+【內容區塊】
+需要包含以下區塊:
+1. Hero區:[標題/口號]+[按鈕文字,連到哪裡]
+2. [區塊名稱,例如:服務介紹]:[內容重點]
+3. [區塊名稱,例如:常見問題]:[內容重點]
+4. [區塊名稱,例如:客戶評價/案例]:[內容重點]
+5. 底部:[聯絡方式/社群連結]
+
+【風格】
+- 整體感覺:[例如:溫暖專業/簡約現代/活潑年輕]
+- 顏色:[例如:米白底+深藍字,或直接給色碼]
+- 字體:[例如:襯線標題/無襯線內文]
+- 參考:[有沒有喜歡的網站可以參考,直接附連結或截圖]
+
+【技術需求】
+- 單一 HTML 檔案
+- 手機瀏覽要正常顯示
+- [有沒有需要表單/計算機/其他互動功能]
+- 完成後我會放到[Netlify/Vercel]</div>
+
+      <button class="copy" id="btn-site" onclick="copyPrompt('site')">📋 一鍵複製提示詞</button>
+
+      <p class="steps">
+        <b>① </b>複製上面的提示詞<br>
+        <b>② </b>回到 Claude,貼上並填空<br>
+        <b>③ </b>送出,看預覽,不滿意就直接叫它改
+      </p>
     </div>
   </div>
 
