@@ -116,11 +116,11 @@
 4. 用 HTML 做成 1080x1350 直式卡片,一頁一張
 5. 配色和字體要有一致的風格</div>
 
-      <button class="copy" id="btn-main" onclick="copyPrompt('main')">📋 一鍵複製提示詞</button>
+      <button class="copy" id="btn-main" onclick="copyPrompt('main')">🚀 複製並前往 Claude</button>
 
       <p class="steps">
-        <b>① </b>複製上面的提示詞<br>
-        <b>② </b>回到 Claude,貼上並填空<br>
+        <b>① </b>按下按鈕,自動複製並開啟 Claude(提示詞已帶入輸入框)<br>
+        <b>② </b>把「＿＿＿」的地方改成你自己的內容<br>
         <b>③ </b>送出,看預覽,不滿意就直接叫它改
       </p>
     </div>
@@ -164,11 +164,11 @@
 - [有沒有需要表單/計算機/其他互動功能]
 - 完成後我會放到[Netlify/Vercel]</div>
 
-      <button class="copy" id="btn-site" onclick="copyPrompt('site')">📋 一鍵複製提示詞</button>
+      <button class="copy" id="btn-site" onclick="copyPrompt('site')">🚀 複製並前往 Claude</button>
 
       <p class="steps">
-        <b>① </b>複製上面的提示詞<br>
-        <b>② </b>回到 Claude,貼上並填空<br>
+        <b>① </b>按下按鈕,自動複製並開啟 Claude(提示詞已帶入輸入框)<br>
+        <b>② </b>把方括號內容改成你自己的需求<br>
         <b>③ </b>送出,看預覽,不滿意就直接叫它改
       </p>
     </div>
@@ -181,12 +181,16 @@
 function copyPrompt(which) {
   var text = document.getElementById('prompt-' + which).innerText;
   var btn = document.getElementById('btn-' + which);
+  var originalLabel = btn.textContent;
+
+  // 開新分頁必須在點擊事件裡「同步」呼叫,否則會被瀏覽器擋成彈出視窗
+  window.open('https://claude.ai/new?q=' + encodeURIComponent(text), '_blank');
 
   function ok() {
-    btn.textContent = '✅ 已複製!回 Claude 貼上吧';
+    btn.textContent = '✅ 已開啟 Claude!';
     btn.classList.add('done');
     setTimeout(function () {
-      btn.textContent = '📋 一鍵複製提示詞';
+      btn.textContent = originalLabel;
       btn.classList.remove('done');
     }, 2500);
   }
