@@ -86,6 +86,37 @@
   button.copy:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #2C2C2A; }
   button.copy.done { background: #1D9E75; }
 
+  button.secondary {
+    width: 100%;
+    padding: 11px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    color: #2C2C2A;
+    border: 1.5px solid #2C2C2A;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #2C2C2A;
+    margin-bottom: 12px;
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  button.secondary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #2C2C2A; }
+
+  .hint { font-size: 12.5px; color: #888780; margin-bottom: 8px; }
+
+  .random-result {
+    display: none;
+    background: #FAEEDA;
+    border: 1px dashed #D85A30;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .random-result.show { display: block; }
+  .random-result b { color: #D85A30; }
+
   .steps { font-size: 13px; color: #888780; margin-top: 14px; line-height: 2; }
   .steps b { color: #2C2C2A; }
 
@@ -146,6 +177,10 @@
 3. 最後一頁放行動呼籲(追蹤、私訊、留言)
 4. 用 HTML 做成 1080x1350 直式卡片,一頁一張
 5. 配色和字體要有一致的風格</div>
+
+      <p class="hint">如果想不到主題可以隨機生成</p>
+      <button class="secondary" id="btn-random" onclick="randomizeMain()">🎲 隨機生成主題與受眾</button>
+      <div class="random-result" id="random-result"></div>
 
       <button class="copy" id="btn-main" onclick="copyPrompt('main')">🚀 複製並前往 Claude</button>
 
@@ -231,6 +266,25 @@ function copyPrompt(which) {
   } else {
     fallback(text, ok);
   }
+}
+
+var TOPICS = [
+  '居家收納整理術', '新手理財入門', '職場溝通技巧', '早晨晨型人養成計畫',
+  '外食族的健康飲食法', '寵物新手飼養指南', '副業經營心法', '拍照構圖技巧',
+  '斷捨離生活提案', '省錢旅遊攻略', '在家運動菜單', '時間管理三步驟'
+];
+var AUDIENCES = [
+  '25-35 歲的上班族', '剛出社會的新鮮人', '忙碌的雙薪家庭', '追求自我成長的大學生',
+  '想經營副業的上班族', '新手爸媽', '毛小孩飼主', '想轉職的職場人',
+  '租屋族小資青年', '準備退休規劃的中年族群', '學生黨自由工作者', '創業初期的老闆'
+];
+
+function randomizeMain() {
+  var topic = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+  var audience = AUDIENCES[Math.floor(Math.random() * AUDIENCES.length)];
+  var result = document.getElementById('random-result');
+  result.innerHTML = '主題:<b>' + topic + '</b>　受眾:<b>' + audience + '</b>';
+  result.classList.add('show');
 }
 
 function fallback(text, ok) {
